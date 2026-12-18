@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Máy tính lâm sàng nhanh</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #16222a;
+      --muted: #5a6c78;
+      --accent: #0f766e;
+      --border: #dce4e8;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: none;
+    }
+    .card.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button.calc {
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #eef6f5;
+      border-left: 4px solid var(--accent);
+      font-size: 0.98rem;
+    }
+    .warn { color: var(--warn); font-size: 0.88rem; margin-top: 6px; }
+    footer {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Máy tính công thức y khoa</h1>
+    <div class="sub">Bản chạy tĩnh (HTML/CSS/JS thuần) — kiểm tra nhanh trên điện thoại & laptop</div>
+
+    <div class="tabs">
+      <button class="tab active" data-target="egfr">eGFR (CKD-EPI 2021)</button>
+      <button class="tab" data-target="bmi">BMI</button>
+    </div>
+
+    <!-- Tab 1: eGFR -->
+    <section id="egfr" class="card active">
+      <div class="grid">
+        <div>
+          <label for="scr">Creatinine huyết thanh</label>
+          <input id="scr" type="number" step="0.01" placeholder="VD: 95 hoặc 1.1" />
+        </div>
+        <div>
+          <label for="scrUnit">Đơn vị Creatinine</label>
+          <select id="scrUnit">
+            <option value="umol">µmol/L</option>
+            <option value="mgdl">mg/dL</option>
+          </select>
+        </div>
+        <div>
+          <label for="age">Tuổi (năm)</label>
+          <input id="age" type="number" min="18" max="120" placeholder="VD: 54" />
+        </div>
+        <div>
+          <label for="sex">Giới tính sinh học</label>
+          <select id="sex">
+            <option value="male">Nam</option>
+            <option value="female">Nữ</option>
+          </select>
+        </div>
+      </div>
+      <button class="calc" onclick="calcEGFR()">Tính eGFR</button>
+      <div id="egfrOut" class="result">Nhập thông số và bấm Tính eGFR.</div>
+    </section>
+
+    <!-- Tab 2: BMI -->
+    <section id="bmi" class="card">
+      <div class="grid">
+        <div>
+          <label for="weight">Cân nặng (kg)</label>
+          <input id="weight" type="number" step="0.1" placeholder="VD: 65" />
+        </div>
+        <div>
+          <label for="height">Chiều cao (cm)</label>
+          <input id="height" type="number" step="0.1" placeholder="VD: 168" />
+        </div>
+      </div>
+      <button class="calc" onclick="calcBMI()">Tính BMI</button>
+      <div id="bmiOut" class="result">Nhập cân nặng và chiều cao.</div>
+    </section>
+
+    <footer>
+      <strong>Lưu ý:</strong> Công cụ hỗ trợ tham khảo lâm sàng, không thay thế đánh giá trực tiếp của bác sĩ.
+      Kiểm tra chéo đơn vị trước khi ra y lệnh.
+    </footer>
+  </div>
+
+  <script>
+    // Chuyển tab
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    // CKD-EPI 2021 (Creatinine)
+    function calcEGFR() {
+      const rawScr = parseFloat(document.getElementById('scr').value);
+      const unit = document.getElementById('scrUnit').value;
+      const age = parseFloat(document.getElementById('age').value);
+      const sex = document.getElementById('sex').value;
+      const out = document.getElementById('egfrOut');
+
+      if (!rawScr || !age || rawScr <= 0 || age < 18) {
+        out.innerHTML = '<span class="warn">Vui lòng nhập Creatinine > 0 và tuổi >= 18.</span>';
+        return;
+      }
+
+      const scr = unit === 'umol' ? rawScr / 88.4 : rawScr;
+      const kappa = sex === 'female' ? 0.7 : 0.9;
+      const alpha = sex === 'female' ? -0.241 : -0.302;
+      const sexFactor = sex === 'female' ? 1.012 : 1;
+
+      const ratio = scr / kappa;
+      const minTerm = Math.pow(Math.min(ratio, 1), alpha);
+      const maxTerm = Math.pow(Math.max(ratio, 1), -1.200);
+      const egfr = 142 * minTerm * maxTerm * Math.pow(0.9938, age) * sexFactor;
+
+      let stage = 'G1 (bình thường hoặc cao, nếu có tổn thương thận)';
+      if (egfr < 15) stage = 'G5 (suy thận giai đoạn cuối)';
+      else if (egfr < 30) stage = 'G4 (giảm nặng)';
+      else if (egfr < 45) stage = 'G3b (giảm trung bình-nặng)';
+      else if (egfr < 60) stage = 'G3a (giảm nhẹ-trung bình)';
+      else if (egfr < 90) stage = 'G2 (giảm nhẹ, nếu có tổn thương thận)';
+
+      out.innerHTML = `<strong>eGFR: ${egfr.toFixed(1)} mL/min/1.73m²</strong> — Phân độ: ${stage}`;
+    }
+
+    function calcBMI() {
+      const w = parseFloat(document.getElementById('weight').value);
+      const hCm = parseFloat(document.getElementById('height').value);
+      const out = document.getElementById('bmiOut');
+
+      if (!w || !hCm || w <= 0 || hCm <= 0) {
+        out.innerHTML = '<span class="warn">Vui lòng nhập cân nặng và chiều cao hợp lệ.</span>';
+        return;
+      }
+
+      const h = hCm / 100;
+      const bmi = w / (h * h);
+      let label = 'Bình thường';
+      if (bmi < 18.5) label = 'Thiếu cân';
+      else if (bmi >= 25 && bmi < 30) label = 'Thừa cân';
+      else if (bmi >= 30) label = 'Béo phì';
+
+      out.innerHTML = `<strong>BMI: ${bmi.toFixed(1)} kg/m²</strong> — ${label} (tham chiếu WHO; cân nhắc ngưỡng châu Á/IDI&WPRO nếu cần).`;
+    }
+  </script>
+</body>
+</html>
