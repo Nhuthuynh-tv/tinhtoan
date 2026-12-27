@@ -46,7 +46,7 @@
     h1 { margin: 0 0 4px; font-size: 1.4rem; }
     .sub { margin: 0; color: var(--muted); font-size: 0.88rem; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, .btn-ghost {
+    button {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -142,11 +142,6 @@
       <div class="toolbar">
         <button class="primary" type="button" onclick="toggleForm(true)">+ Thêm sách</button>
         <button type="button" onclick="syncFromCloud(true)">Đồng bộ lại</button>
-        <button type="button" onclick="exportJson()">Xuất JSON</button>
-        <label class="btn-ghost" style="margin:0;">
-          Nhập JSON
-          <input id="importFile" type="file" accept="application/json" style="display:none;" onchange="importJson(event)" />
-        </label>
       </div>
     </header>
 
@@ -219,6 +214,8 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbx1t9wSkEsaWG-dQqWgTWmPqBQDtAakEqE10Wqs30o7cTztU9iktTMGKiZbCk-KR-KW/exec';
+    const CACHE_KEY = 'med_library_cache_v1';
+
     let booksCache = [];
     let uploadedCoverData = '';
 
@@ -418,32 +415,6 @@
           </div>
         </article>
       `).join('');
-    }
-
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(booksCache, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'thu-vien-y-khoa.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    async function importJson(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        if (!Array.isArray(parsed)) throw new Error('Sai định dạng');
-        writeLocalCache(parsed);
-        renderShelf();
-        await apiPost({ action: 'replaceAll', books: parsed });
-        setStatus(`Đã nhập & đồng bộ ${parsed.length} sách.`);
-      } catch {
-        alert('File JSON không hợp lệ.');
-      }
-      e.target.value = '';
     }
 
     syncFromCloud(false);
