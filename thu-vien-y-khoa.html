@@ -12,7 +12,6 @@
       --muted: #5b6d79;
       --border: #dce5ea;
       --accent: #0f766e;
-      --accent-soft: #e9f5f3;
       --danger: #b91c1c;
     }
     * { box-sizing: border-box; }
@@ -45,13 +44,8 @@
       justify-content: space-between;
     }
     h1 { margin: 0 0 4px; font-size: 1.4rem; }
-    .sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .sub { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, .btn-ghost {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -62,23 +56,15 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    button.danger {
-      color: var(--danger);
-      border-color: #fecaca;
-      background: #fff5f5;
-    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.danger { color: var(--danger); border-color: #fecaca; background: #fff5f5; }
     .controls {
       display: grid;
       grid-template-columns: 1fr 220px;
       gap: 10px;
       margin-bottom: 16px;
     }
-    input, select, textarea {
+    input, select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -88,9 +74,6 @@
       background: #fff;
       color: var(--text);
     }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-
-    /* Form nhập sách */
     .form-panel {
       display: none;
       background: var(--surface);
@@ -100,28 +83,14 @@
       margin-bottom: 18px;
     }
     .form-panel.open { display: block; }
-    .form-title { margin: 0 0 12px; font-size: 1.08rem; font-weight: 700; }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* Lưới tủ sách giống ảnh mẫu */
+    .form-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .shelf {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -135,11 +104,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .book-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
     }
     .cover-box {
       width: 100%;
@@ -153,84 +117,17 @@
       justify-content: center;
       cursor: pointer;
     }
-    .cover-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .cover-placeholder {
-      padding: 10px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .book-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .book-title:hover { color: var(--accent); text-decoration: underline; }
-    .book-author {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: -4px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .t-noi { background: #e8f1ff; color: #1d4ed8; }
-    .t-ngoai { background: #f3e8ff; color: #6d28d9; }
-    .t-nhi { background: #fce7f3; color: #be185d; }
-    .t-san { background: #dcfce7; color: #15803d; }
-    .t-hscc { background: #fee2e2; color: #b91c1c; }
-    .t-cdha { background: #e0f2fe; color: #0369a1; }
-    .t-khac { background: #f1f5f9; color: #334155; }
-
-    .card-foot {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-top: 6px;
-      border-top: 1px solid #eef2f5;
-    }
-    .drive-link {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-    }
+    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-placeholder { padding: 10px; text-align: center; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .book-title { font-size: 0.9rem; font-weight: 700; line-height: 1.35; color: var(--text); text-decoration: none; }
+    .book-author { font-size: 0.78rem; color: var(--muted); margin-top: -4px; }
+    .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: #e8f1ff; color: #1d4ed8; }
+    .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid #eef2f5; }
+    .drive-link { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-decoration: none; }
     .mini-btns { display: flex; gap: 4px; }
-    .mini-btn {
-      padding: 3px 7px;
-      font-size: 0.73rem;
-      border-radius: 6px;
-    }
-    .empty {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-    }
-    @media (max-width: 640px) {
-      .controls { grid-template-columns: 1fr; }
-      .shelf { grid-template-columns: repeat(2, 1fr); }
-    }
+    .mini-btn { padding: 3px 7px; font-size: 0.73rem; border-radius: 6px; }
+    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; padding: 28px; text-align: center; color: var(--muted); }
+    @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } .shelf { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -240,10 +137,11 @@
     <header class="header">
       <div>
         <h1>Thư viện y khoa</h1>
-        <p class="sub">Tủ sách cá nhân · Lưu trực tiếp trên trình duyệt (kèm xuất/nhập JSON)</p>
+        <p id="syncStatus" class="sub">Đang kết nối Google Sheet...</p>
       </div>
       <div class="toolbar">
-        <button class="primary" type="button" onclick="toggleForm()">+ Thêm sách</button>
+        <button class="primary" type="button" onclick="toggleForm(true)">+ Thêm sách</button>
+        <button type="button" onclick="syncFromCloud(true)">Đồng bộ lại</button>
         <button type="button" onclick="exportJson()">Xuất JSON</button>
         <label class="btn-ghost" style="margin:0;">
           Nhập JSON
@@ -252,19 +150,18 @@
       </div>
     </header>
 
-    <!-- Phần nhập thông tin sách -->
     <section id="bookFormPanel" class="form-panel">
-      <h2 id="formTitle" class="form-title">Thêm sách mới vào tủ</h2>
+      <h2 id="formTitle" style="margin:0 0 12px;font-size:1.08rem;">Thêm sách mới vào tủ</h2>
       <form id="bookForm" onsubmit="saveBook(event)">
         <input type="hidden" id="editId" />
         <div class="form-grid">
           <div>
             <label for="title">Tên sách *</label>
-            <input id="title" required placeholder="VD: Bệnh học nội khoa HMU Tập 1" />
+            <input id="title" required placeholder="VD: Phân tích khí máu động mạch" />
           </div>
           <div>
             <label for="author">Tên tác giả *</label>
-            <input id="author" required placeholder="VD: ĐH Y Hà Nội / Bộ Y tế" />
+            <input id="author" required placeholder="VD: BS. Đỗ Tiến Sơn..." />
           </div>
           <div>
             <label for="specialty">Phân loại chuyên ngành *</label>
@@ -285,23 +182,21 @@
           <div>
             <label for="coverUrl">Ảnh bìa (URL hoặc link Drive)</label>
             <input id="coverUrl" type="url" placeholder="https://..." />
-            <div class="hint">Có thể dán link ảnh hoặc chọn file ảnh bên cạnh.</div>
+            <div class="hint">Nên dùng link ảnh trực tiếp để tránh vượt giới hạn độ dài ô của Sheet.</div>
           </div>
           <div>
-            <label for="coverFile">Hoặc tải ảnh bìa từ máy</label>
+            <label for="coverFile">Hoặc tải ảnh bìa nhỏ từ máy</label>
             <input id="coverFile" type="file" accept="image/*" onchange="handleCoverFile(event)" />
             <div id="coverPreviewText" class="hint">Chưa chọn file ảnh.</div>
           </div>
         </div>
-
         <div class="form-actions">
-          <button class="primary" type="submit">Lưu vào tủ sách</button>
+          <button class="primary" type="submit">Lưu &amp; đồng bộ</button>
           <button type="button" onclick="resetForm(true)">Hủy</button>
         </div>
       </form>
     </section>
 
-    <!-- Tìm kiếm & lọc chuyên ngành -->
     <div class="controls">
       <input id="searchInput" type="search" placeholder="Tìm theo tên sách, tác giả hoặc chuyên ngành..." oninput="renderShelf()" />
       <select id="filterSpecialty" onchange="renderShelf()">
@@ -316,49 +211,32 @@
       </select>
     </div>
 
-    <!-- Giao diện tủ sách -->
     <section id="shelf" class="shelf"></section>
-    <div id="emptyState" class="empty" style="display:none;">Chưa có sách phù hợp. Bấm <strong>+ Thêm sách</strong> để bắt đầu.</div>
+    <div id="emptyState" class="empty" style="display:none;">Chưa có sách phù hợp.</div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'med_library_books_v1';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwIUr1mWKBbk-YunZ_P0VBG87FyLbJpY58wMdAnR3PLcr7E7BULNVg0m1DFze7KWJsv/exec';
+    const CACHE_KEY = 'med_library_cache_v1';
+
+    let booksCache = [];
     let uploadedCoverData = '';
 
-    const SEED_BOOKS = [
-      {
-        id: 'seed-1',
-        title: 'Bệnh học nội khoa (Tập 1)',
-        author: 'Chủ biên chuyên ngành Nội',
-        specialty: 'Nội khoa',
-        cover: '',
-        driveUrl: 'https://drive.google.com/'
-      },
-      {
-        id: 'seed-2',
-        title: 'Chẩn đoán hình ảnh cơ bản',
-        author: 'Tài liệu tham khảo',
-        specialty: 'Chẩn đoán hình ảnh',
-        cover: '',
-        driveUrl: 'https://drive.google.com/'
-      }
-    ];
+    function setStatus(msg) {
+      document.getElementById('syncStatus').textContent = msg;
+    }
 
-    function loadBooks() {
+    function readLocalCache() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_BOOKS));
-          return [...SEED_BOOKS];
-        }
-        return JSON.parse(raw);
+        return JSON.parse(localStorage.getItem(CACHE_KEY) || '[]');
       } catch {
-        return [...SEED_BOOKS];
+        return [];
       }
     }
 
-    function saveBooks(books) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+    function writeLocalCache(list) {
+      booksCache = Array.isArray(list) ? list : [];
+      localStorage.setItem(CACHE_KEY, JSON.stringify(booksCache));
     }
 
     function normalizeDriveImage(url) {
@@ -370,25 +248,38 @@
       return url;
     }
 
-    function specialtyClass(spec) {
-      const map = {
-        'Nội khoa': 't-noi',
-        'Ngoại khoa': 't-ngoai',
-        'Nhi khoa': 't-nhi',
-        'Sản phụ khoa': 't-san',
-        'Hồi sức - Cấp cứu': 't-hscc',
-        'Chẩn đoán hình ảnh': 't-cdha'
-      };
-      return map[spec] || 't-khac';
+    async function apiPost(body) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      return res.json();
+    }
+
+    async function syncFromCloud(showToast = false) {
+      booksCache = readLocalCache();
+      renderShelf();
+
+      setStatus('Đang đồng bộ từ Google Sheet...');
+      try {
+        const res = await fetch(`${API_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Lỗi đọc dữ liệu');
+        writeLocalCache(data.books || []);
+        renderShelf();
+        setStatus(`Đã đồng bộ ${booksCache.length} sách từ Google Sheet.`);
+        if (showToast) alert('Đã đồng bộ xong.');
+      } catch (err) {
+        setStatus('Không kết nối được Sheet — đang hiển thị bản lưu tạm.');
+        if (showToast) alert('Lỗi đồng bộ: ' + err.message);
+      }
     }
 
     function toggleForm(forceOpen = false) {
       const panel = document.getElementById('bookFormPanel');
-      if (forceOpen) {
-        panel.classList.add('open');
-      } else {
-        panel.classList.toggle('open');
-      }
+      if (forceOpen) panel.classList.add('open');
+      else panel.classList.toggle('open');
     }
 
     function handleCoverFile(e) {
@@ -399,13 +290,12 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const maxW = 360;
+          const maxW = 260;
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedCoverData = canvas.toDataURL('image/jpeg', 0.78);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedCoverData = canvas.toDataURL('image/jpeg', 0.68);
           document.getElementById('coverPreviewText').textContent = `Đã chọn: ${file.name}`;
         };
         img.src = reader.result;
@@ -413,30 +303,38 @@
       reader.readAsDataURL(file);
     }
 
-    function saveBook(e) {
+    async function saveBook(e) {
       e.preventDefault();
       const id = document.getElementById('editId').value || ('book-' + Date.now());
-      const title = document.getElementById('title').value.trim();
-      const author = document.getElementById('author').value.trim();
-      const specialty = document.getElementById('specialty').value;
-      const driveUrl = document.getElementById('driveUrl').value.trim();
-      const coverInput = document.getElementById('coverUrl').value.trim();
-      const cover = uploadedCoverData || normalizeDriveImage(coverInput);
+      const book = {
+        id,
+        title: document.getElementById('title').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        specialty: document.getElementById('specialty').value,
+        driveUrl: document.getElementById('driveUrl').value.trim(),
+        cover: uploadedCoverData || normalizeDriveImage(document.getElementById('coverUrl').value.trim())
+      };
 
-      const books = loadBooks();
-      const idx = books.findIndex(b => b.id === id);
-      const record = { id, title, author, specialty, cover, driveUrl };
-
-      if (idx >= 0) books[idx] = record;
-      else books.unshift(record);
-
-      saveBooks(books);
-      resetForm(true);
+      const next = [...booksCache];
+      const idx = next.findIndex(x => x.id === id);
+      if (idx >= 0) next[idx] = book;
+      else next.unshift(book);
+      writeLocalCache(next);
       renderShelf();
+      resetForm(true);
+
+      setStatus('Đang lưu lên Google Sheet...');
+      try {
+        const resp = await apiPost({ action: 'upsert', book });
+        if (resp && !resp.ok) throw new Error(resp.error);
+        setStatus('Đã lưu & đồng bộ Google Sheet.');
+      } catch (err) {
+        setStatus('Đã lưu tạm trên máy; lỗi đồng bộ Sheet: ' + err.message);
+      }
     }
 
     function editBook(id) {
-      const book = loadBooks().find(b => b.id === id);
+      const book = booksCache.find(b => b.id === id);
       if (!book) return;
       document.getElementById('editId').value = book.id;
       document.getElementById('title').value = book.title;
@@ -445,19 +343,25 @@
       document.getElementById('driveUrl').value = book.driveUrl;
       document.getElementById('coverUrl').value = book.cover?.startsWith('data:') ? '' : (book.cover || '');
       uploadedCoverData = book.cover?.startsWith('data:') ? book.cover : '';
-      document.getElementById('coverPreviewText').textContent = book.cover?.startsWith('data:')
-        ? 'Đang giữ ảnh bìa đã tải lên.'
-        : 'Chưa chọn file ảnh.';
-      document.getElementById('formTitle').textContent = 'Chỉnh sửa thông tin sách';
+      document.getElementById('coverPreviewText').textContent = uploadedCoverData ? 'Đang giữ ảnh bìa đã tải.' : 'Chưa chọn file ảnh.';
+      document.getElementById('formTitle').textContent = 'Chỉnh sửa sách';
       toggleForm(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function deleteBook(id) {
+    async function deleteBook(id) {
       if (!confirm('Xóa sách này khỏi tủ?')) return;
-      const books = loadBooks().filter(b => b.id !== id);
-      saveBooks(books);
+      writeLocalCache(booksCache.filter(b => b.id !== id));
       renderShelf();
+
+      setStatus('Đang xóa trên Google Sheet...');
+      try {
+        const resp = await apiPost({ action: 'delete', id });
+        if (resp && !resp.ok) throw new Error(resp.error);
+        setStatus('Đã xóa & đồng bộ Google Sheet.');
+      } catch (err) {
+        setStatus('Đã xóa tạm trên máy; lỗi đồng bộ Sheet: ' + err.message);
+      }
     }
 
     function resetForm(closePanel = false) {
@@ -481,32 +385,30 @@
       const shelf = document.getElementById('shelf');
       const empty = document.getElementById('emptyState');
 
-      const books = loadBooks().filter(b => {
+      const list = booksCache.filter(b => {
         const specOk = spec === 'all' || b.specialty === spec;
-        const text = `${b.title} ${b.author} ${b.specialty}`.toLowerCase();
-        return specOk && (!q || text.includes(q));
+        const hay = `${b.title} ${b.author} ${b.specialty}`.toLowerCase();
+        return specOk && (!q || hay.includes(q));
       });
 
-      if (!books.length) {
+      if (!list.length) {
         shelf.innerHTML = '';
         empty.style.display = 'block';
         return;
       }
       empty.style.display = 'none';
 
-      shelf.innerHTML = books.map(b => `
+      shelf.innerHTML = list.map(b => `
         <article class="book-card">
           <div class="cover-box" onclick="window.open('${escapeHtml(b.driveUrl)}','_blank','noopener')">
             ${b.cover
-              ? `<img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" onerror="this.parentElement.innerHTML='<div class=cover-placeholder>Không tải được ảnh bìa</div>';" />`
+              ? `<img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" onerror="this.parentElement.innerHTML='<div class=cover-placeholder>Lỗi tải bìa</div>';" />`
               : `<div class="cover-placeholder">${escapeHtml(b.specialty)}</div>`
             }
           </div>
           <a class="book-title" href="${escapeHtml(b.driveUrl)}" target="_blank" rel="noopener">${escapeHtml(b.title)}</a>
           <div class="book-author">${escapeHtml(b.author)}</div>
-          <div class="tags">
-            <span class="tag ${specialtyClass(b.specialty)}">${escapeHtml(b.specialty)}</span>
-          </div>
+          <div><span class="tag">${escapeHtml(b.specialty)}</span></div>
           <div class="card-foot">
             <a class="drive-link" href="${escapeHtml(b.driveUrl)}" target="_blank" rel="noopener">Mở Drive ↗</a>
             <div class="mini-btns">
@@ -519,8 +421,7 @@
     }
 
     function exportJson() {
-      const data = JSON.stringify(loadBooks(), null, 2);
-      const blob = new Blob([data], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(booksCache, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -529,26 +430,23 @@
       URL.revokeObjectURL(url);
     }
 
-    function importJson(e) {
+    async function importJson(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error('Invalid');
-          saveBooks(parsed);
-          renderShelf();
-          alert('Đã nhập danh sách sách thành công.');
-        } catch {
-          alert('File JSON không hợp lệ.');
-        }
-      };
-      reader.readAsText(file);
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed)) throw new Error('Sai định dạng');
+        writeLocalCache(parsed);
+        renderShelf();
+        await apiPost({ action: 'replaceAll', books: parsed });
+        setStatus(`Đã nhập & đồng bộ ${parsed.length} sách.`);
+      } catch {
+        alert('File JSON không hợp lệ.');
+      }
       e.target.value = '';
     }
 
-    renderShelf();
+    syncFromCloud(false);
   </script>
 </body>
 </html>
