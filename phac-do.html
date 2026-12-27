@@ -160,7 +160,7 @@
     <header class="header">
       <div>
         <h1>Phác đồ điều trị</h1>
-        <p id="syncStatus" class="sub">Đang tải danh sách phác đồ...</p>
+        <p id="syncStatus" class="sub">Đang kết nối Google Sheet...</p>
       </div>
       <div class="toolbar">
         <button class="primary" type="button" onclick="toggleForm(true)">+ Thêm phác đồ</button>
@@ -209,8 +209,8 @@
   </div>
 
   <script>
-    // Để trống nếu chỉ dùng localStorage; hoặc dán Web App URL (có thể dùng sheet riêng "PhacDo" trong Apps Script)
-    const API_URL = '';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx1t9wSkEsaWG-dQqWgTWmPqBQDtAakEqE10Wqs30o7cTztU9iktTMGKiZbCk-KR-KW/exec';
+    const SHEET_NAME = 'PhacDo';
     const CACHE_KEY = 'med_protocols_cache_v1';
 
     let docsCache = [];
@@ -240,11 +240,10 @@
     }
 
     async function apiPost(body) {
-      if (!API_URL) return null;
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
+        body: JSON.stringify({ sheet: SHEET_NAME, ...body })
       });
       return res.json();
     }
@@ -253,22 +252,17 @@
       docsCache = readLocalCache();
       renderDocs();
 
-      if (!API_URL) {
-        setStatus(`Đang lưu cục bộ (${docsCache.length} phác đồ) — có Xuất/Nhập JSON.`);
-        return;
-      }
-
-      setStatus('Đang đồng bộ danh sách phác đồ...');
+      setStatus('Đang đồng bộ danh sách phác đồ từ Google Sheet...');
       try {
-        const res = await fetch(`${API_URL}?sheet=PhacDo&t=${Date.now()}`);
+        const res = await fetch(`${API_URL}?sheet=${encodeURIComponent(SHEET_NAME)}&t=${Date.now()}`);
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Lỗi đọc dữ liệu');
-        writeLocalCache(data.docs || data.books || []);
+        writeLocalCache(data.docs || []);
         renderDocs();
-        setStatus(`Đã đồng bộ ${docsCache.length} phác đồ.`);
+        setStatus(`Đã đồng bộ ${docsCache.length} phác đồ từ Google Sheet.`);
         if (showToast) alert('Đã đồng bộ xong.');
       } catch (err) {
-        setStatus('Không kết nối được cloud — đang hiển thị bản lưu tạm.');
+        setStatus('Không kết nối được Sheet — đang hiển thị bản lưu tạm.');
         if (showToast) alert('Lỗi đồng bộ: ' + err.message);
       }
     }
@@ -294,18 +288,13 @@
       renderDocs();
       resetForm(true);
 
-      if (!API_URL) {
-        setStatus(`Đã lưu cục bộ (${docsCache.length} phác đồ).`);
-        return;
-      }
-
-      setStatus('Đang đồng bộ phác đồ...');
+      setStatus('Đang lưu & đồng bộ Google Sheet...');
       try {
-        const resp = await apiPost({ sheet: 'PhacDo', action: 'upsert', doc });
+        const resp = await apiPost({ action: 'upsert', doc });
         if (resp && !resp.ok) throw new Error(resp.error);
-        setStatus('Đã lưu & đồng bộ.');
+        setStatus('Đã lưu & đồng bộ Google Sheet.');
       } catch (err) {
-        setStatus('Đã lưu tạm trên máy; lỗi đồng bộ: ' + err.message);
+        setStatus('Đã lưu tạm trên máy; lỗi đồng bộ Sheet: ' + err.message);
       }
     }
 
@@ -325,18 +314,13 @@
       writeLocalCache(docsCache.filter(d => d.id !== id));
       renderDocs();
 
-      if (!API_URL) {
-        setStatus(`Đã xóa (${docsCache.length} phác đồ).`);
-        return;
-      }
-
-      setStatus('Đang xóa trên cloud...');
+      setStatus('Đang xóa trên Google Sheet...');
       try {
-        const resp = await apiPost({ sheet: 'PhacDo', action: 'delete', id });
+        const resp = await apiPost({ action: 'delete', id });
         if (resp && !resp.ok) throw new Error(resp.error);
-        setStatus('Đã xóa & đồng bộ.');
+        setStatus('Đã xóa & đồng bộ Google Sheet.');
       } catch (err) {
-        setStatus('Đã xóa tạm trên máy; lỗi đồng bộ: ' + err.message);
+        setStatus('Đã xóa tạm trên máy; lỗi đồng bộ Sheet: ' + err.message);
       }
     }
 
@@ -417,8 +401,8 @@
         if (!Array.isArray(parsed)) throw new Error('Sai định dạng');
         writeLocalCache(parsed);
         renderDocs();
-        if (API_URL) await apiPost({ sheet: 'PhacDo', action: 'replaceAll', docs: parsed });
-        setStatus(`Đã nhập ${parsed.length} phác đồ.`);
+        await apiPost({ action: 'replaceAll', docs: parsed });
+        setStatus(`Đã nhập & đồng bộ ${parsed.length} phác đồ.`);
       } catch {
         alert('File JSON không hợp lệ.');
       }
