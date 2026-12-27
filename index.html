@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Công cụ y khoa & Phác đồ điều trị</title>
+  <title>HỆ THỐNG QUẢN LÍ THÔNG TIN</title>
   <style>
     :root {
-      --bg: #f4f7f9;
-      --card: #ffffff;
-      --text: #16222a;
-      --muted: #5a6c78;
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --text: #132029;
+      --muted: #5b6d79;
+      --border: #dce5ea;
       --accent: #0f766e;
-      --accent-soft: #eef6f5;
-      --border: #dce4e8;
+      --accent-soft: #e9f5f3;
+      --protocol: #1d4ed8;
+      --protocol-soft: #edf2ff;
+      --library: #9a3412;
+      --library-soft: #fff3ec;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,160 +24,242 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 18px;
+      padding: 20px 16px 36px;
     }
-    .container { max-width: 820px; margin: 0 auto; }
-    h1 { font-size: 1.45rem; margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
     .search {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 1rem;
-      background: var(--card);
+      background: #fafcfd;
+      color: var(--text);
       margin-bottom: 12px;
     }
-    .search:focus { outline: none; border-color: var(--accent); }
+    .search:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
     .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
     }
-    .filter-btn {
+    .chip {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .filter-btn.active {
-      background: var(--accent);
+    .chip.active {
+      background: var(--text);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--text);
     }
-    .section-block { margin-bottom: 22px; }
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0 0 10px;
+    .section {
+      margin-top: 22px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .section-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 12px;
     }
-    a.tool-card {
-      display: block;
+    a.card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       text-decoration: none;
       color: inherit;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
-      transition: border-color 0.15s, transform 0.15s;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    a.tool-card:hover {
+    a.card:hover {
+      transform: translateY(-2px);
       border-color: var(--accent);
-      transform: translateY(-1px);
     }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
+    .badge {
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
     }
-    .title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-    .desc { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+    .badge-calc { background: var(--accent-soft); color: var(--accent); }
+    .badge-protocol { background: var(--protocol-soft); color: var(--protocol); }
+    .badge-library { background: var(--library-soft); color: var(--library); }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .empty {
+      display: none;
+      margin-top: 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Hệ thống hỗ trợ lâm sàng</h1>
-    <div class="sub">Chọn nhánh công cụ tính toán hoặc phác đồ điều trị</div>
+  <main class="wrap">
+    <header class="topbar">
+      <h1>Bảng điều khiển lâm sàng</h1>
+      <p class="subtitle">Truy cập nhanh công cụ tính toán, phác đồ điều trị và thư viện tài liệu</p>
+      <input id="q" class="search" type="search" placeholder="Tìm nhanh: chống sốc, crcl, phác đồ, thư viện..." autocomplete="off" />
+      <div class="filters" role="tablist" aria-label="Lọc nhánh">
+        <button class="chip active" data-branch="all" type="button">Tất cả</button>
+        <button class="chip" data-branch="calc" type="button">1. Công cụ tính toán</button>
+        <button class="chip" data-branch="protocol" type="button">2. Phác đồ điều trị</button>
+        <button class="chip" data-branch="library" type="button">3. Thư viện y khoa</button>
+      </div>
+    </header>
 
-    <input id="search" class="search" type="search" placeholder="Tìm nhanh (VD: chống sốc, crcl, phác đồ, sốt xuất huyết)..." />
-
-    <div class="filters">
-      <button class="filter-btn active" data-branch="all">Tất cả</button>
-      <button class="filter-btn" data-branch="calc">1. Công cụ tính toán</button>
-      <button class="filter-btn" data-branch="protocol">2. Phác đồ điều trị</button>
-    </div>
-
-    <section class="section-block" data-branch="calc">
-      <h2 class="section-title">1. Công cụ tính toán</h2>
+    <section class="section" data-branch="calc">
+      <div class="section-head">
+        <h2 class="section-title">1. Công cụ tính toán</h2>
+        <span class="section-note">Hồi sức · Thận · Điện giải</span>
+      </div>
       <div class="grid">
-        <a class="tool-card" href="./can-nang-chong-soc.html" data-keywords="sot xuat huyet can nang chong soc bmi ibw">
-          <span class="tag">Truyền nhiễm / Hồi sức</span>
-          <div class="title">Cân nặng chống sốc (Người lớn)</div>
-          <div class="desc">Tự chọn cân nặng thực hoặc hiệu chỉnh theo ngưỡng BMI 25 kg/m².</div>
+        <a class="card" href="./can-nang-chong-soc.html" data-keywords="can nang chong soc bmi ibw sot xuat huyet nguoi lon">
+          <span class="badge badge-calc">Truyền nhiễm / Hồi sức</span>
+          <div class="card-title">Cân nặng chống sốc (Người lớn)</div>
+          <div class="card-desc">Chọn cân nặng thực hoặc hiệu chỉnh theo ngưỡng BMI 25 kg/m².</div>
         </a>
-
-        <a class="tool-card" href="./do-loc-cau-than.html" data-keywords="do loc cau than crcl cockcroft gault creatinin than">
-          <span class="tag">Thận - Tiết niệu</span>
-          <div class="title">Độ thanh thải Creatinin (CrCl)</div>
-          <div class="desc">Ước tính CrCl theo công thức Cockcroft–Gault (người lớn ≥ 18 tuổi).</div>
+        <a class="card" href="./do-loc-cau-than.html" data-keywords="do loc cau than crcl cockcroft gault creatinin than">
+          <span class="badge badge-calc">Thận - Tiết niệu</span>
+          <div class="card-title">Độ thanh thải Creatinin (CrCl)</div>
+          <div class="card-desc">Ước tính CrCl theo Cockcroft–Gault, hỗ trợ quy đổi µmol/L sang mg/dL.</div>
         </a>
       </div>
     </section>
 
-    <section class="section-block" data-branch="protocol">
-      <h2 class="section-title">2. Phác đồ điều trị</h2>
+    <section class="section" data-branch="protocol">
+      <div class="section-head">
+        <h2 class="section-title">2. Phác đồ điều trị</h2>
+        <span class="section-note">Hướng dẫn xử trí theo bệnh</span>
+      </div>
       <div class="grid">
-        <a class="tool-card" href="./phac-do.html" data-keywords="phac do dieu tri huong dan chan doan">
-          <span class="tag">Hướng dẫn lâm sàng</span>
-          <div class="title">Danh mục phác đồ điều trị</div>
-          <div class="desc">Mở trang tổng hợp các phác đồ điều trị đang lưu trữ.</div>
+        <a class="card" href="./phac-do.html" data-keywords="phac do dieu tri chan doan huong dan lam sang">
+          <span class="badge badge-protocol">Phác đồ</span>
+          <div class="card-title">Danh mục phác đồ điều trị</div>
+          <div class="card-desc">Mở danh sách phác đồ chi tiết từng bệnh để tra cứu khi đi buồng.</div>
         </a>
       </div>
     </section>
-  </div>
+
+    <section class="section" data-branch="library">
+      <div class="section-head">
+        <h2 class="section-title">3. Thư viện y khoa</h2>
+        <span class="section-note">Tài liệu · Ghi chú · Tham khảo</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="./thu-vien-y-khoa.html" data-keywords="thu vien y khoa tai lieu sach bai bao ghi chu">
+          <span class="badge badge-library">Thư viện</span>
+          <div class="card-title">Thư viện y khoa</div>
+          <div class="card-desc">Kho lưu trữ tài liệu, bảng tra cứu và ghi chú tham khảo cá nhân.</div>
+        </a>
+      </div>
+    </section>
+
+    <div id="empty" class="empty">Không tìm thấy mục nào khớp với từ khóa hiện tại.</div>
+  </main>
 
   <script>
-    const searchInput = document.getElementById('search');
-    const filterBtns = [...document.querySelectorAll('.filter-btn')];
-    const sections = [...document.querySelectorAll('.section-block')];
-    let activeBranch = 'all';
+    const qInput = document.getElementById('q');
+    const chips = [...document.querySelectorAll('.chip')];
+    const sections = [...document.querySelectorAll('.section')];
+    const emptyEl = document.getElementById('empty');
+    let currentBranch = 'all';
 
-    function applyFilter() {
-      const q = searchInput.value.trim().toLowerCase();
+    function render() {
+      const term = qInput.value.trim().toLowerCase();
+      let totalVisible = 0;
 
       sections.forEach(sec => {
-        const branchMatch = activeBranch === 'all' || sec.dataset.branch === activeBranch;
-        const cards = [...sec.querySelectorAll('.tool-card')];
-        let visibleCount = 0;
+        const branchOk = currentBranch === 'all' || sec.dataset.branch === currentBranch;
+        const cards = [...sec.querySelectorAll('.card')];
+        let secVisible = 0;
 
         cards.forEach(card => {
           const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-          const show = hay.includes(q);
-          card.style.display = show ? '' : 'none';
-          if (show) visibleCount++;
+          const match = !term || hay.includes(term);
+          card.style.display = match ? '' : 'none';
+          if (match) secVisible++;
         });
 
-        sec.style.display = branchMatch && visibleCount > 0 ? '' : 'none';
+        const showSec = branchOk && secVisible > 0;
+        sec.style.display = showSec ? '' : 'none';
+        if (showSec) totalVisible += secVisible;
       });
+
+      emptyEl.style.display = totalVisible === 0 ? 'block' : 'none';
     }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeBranch = btn.dataset.branch;
-        applyFilter();
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentBranch = chip.dataset.branch;
+        render();
       });
     });
 
-    searchInput.addEventListener('input', applyFilter);
+    qInput.addEventListener('input', render);
   </script>
 </body>
 </html>
