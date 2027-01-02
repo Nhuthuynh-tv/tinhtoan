@@ -279,26 +279,46 @@
       else panel.classList.toggle('open');
     }
 
-    function handleCoverFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 260;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedCoverData = canvas.toDataURL('image/jpeg', 0.68);
-          document.getElementById('coverPreviewText').textContent = `Đã chọn: ${file.name}`;
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+    function processCoverBlob(blob, label) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 260;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      uploadedCoverData = canvas.toDataURL('image/jpeg', 0.68);
+      document.getElementById('coverPreviewText').textContent = label;
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(blob);
+}
+
+function handleCoverFile(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  processCoverBlob(file, `Đã chọn: ${file.name}`);
+}
+    document.addEventListener('paste', (e) => {
+  const panel = document.getElementById('bookFormPanel');
+  if (!panel.classList.contains('open')) return;
+
+  const items = e.clipboardData?.items || [];
+  for (const item of items) {
+    if (item.type.startsWith('image/')) {
+      const blob = item.getAsFile();
+      if (!blob) continue;
+      e.preventDefault();
+      document.getElementById('coverUrl').value = '';
+      processCoverBlob(blob, 'Đã dán ảnh bìa từ clipboard.');
+      return;
     }
+  }
+});
 
     async function saveBook(e) {
       e.preventDefault();
